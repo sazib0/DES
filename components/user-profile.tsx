@@ -18,15 +18,27 @@ export function UserProfile({ expanded }: { expanded: boolean }) {
   };
 
   return (
-    <div className="mt-auto p-2">
+    <div
+      className={
+        expanded
+          ? "mt-auto p-2"
+          : "mt-auto flex justify-center py-2"
+      }
+    >
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" className="w-full justify-start">
-            <User className="h-5 w-5" />
-            {expanded && <span className="ml-2">John Doe</span>}
+          <Button
+            variant="ghost"
+            size={expanded ? "default" : "icon"}
+            className={expanded ? "w-full justify-start" : "justify-center"}
+            aria-label="Open Sazib's account menu"
+            title={expanded ? undefined : "Sazib"}
+          >
+            <User className="h-5 w-5 shrink-0" />
+            {expanded && <span className="ml-2">Sazib</span>}
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent className="w-56" align="end" alignOffset={11}>
+        <DropdownMenuContent className="w-56" align="start" alignOffset={11}>
           <DropdownMenuLabel>My Account</DropdownMenuLabel>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={handleLogout}>

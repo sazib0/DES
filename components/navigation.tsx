@@ -111,11 +111,11 @@ export default function Navigation() {
   return (
     <div
       className={cn(
-        "flex flex-col h-screen border-r bg-background px-2 pb-4 transition-all duration-300",
+        "flex h-screen shrink-0 flex-col border-r bg-background px-2 pb-4 transition-all duration-300",
         expanded ? "w-64" : "w-16"
       )}
     >
-      <div className="flex h-16 items-center justify-between px-2">
+      <div className="flex h-16 shrink-0 items-center justify-between px-2">
         {expanded && (
           <Link href="/" className="flex items-center space-x-2">
             <LayoutDashboard className="h-6 w-6" />
@@ -125,6 +125,9 @@ export default function Navigation() {
         <Button
           variant="ghost"
           size="icon"
+          aria-label={expanded ? "Collapse sidebar" : "Expand sidebar"}
+          aria-expanded={expanded}
+          aria-controls="primary-navigation"
           onClick={() => setExpanded(!expanded)}
           className="ml-auto"
         >
@@ -135,7 +138,11 @@ export default function Navigation() {
           )}
         </Button>
       </div>
-      <nav className="flex-1 space-y-1">
+      <nav
+        id="primary-navigation"
+        aria-label="Primary navigation"
+        className="min-h-0 flex-1 space-y-1 overflow-y-auto"
+      >
         {menuItems.map((item) => (
           <div key={item.href}>
             <Link
